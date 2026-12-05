@@ -30,13 +30,13 @@ export interface Props {
 const { post, headings, readingTime, wordCount, category, service, related, leadMagnet } = Astro.props;
 const { description, pubDate, updatedDate, featuredImage, tags, type } = post.data;
 const title = titleCase(post.data.title);
-const path = `/blog/${post.id}`;
+const path = `/blog/${post.id}/`;
 const bookHref = `${BOOK_A_CALL_PATH}?service=${service.slug}`;
 
 const crumbs: Crumb[] = [
   { name: 'Home', path: '/' },
-  { name: 'Blog', path: '/blog' },
-  { name: category.name, path: `/blog/category/${category.slug}` },
+  { name: 'Blog', path: '/blog/' },
+  { name: category.name, path: `/blog/category/${category.slug}/` },
   { name: title, path },
 ];
 
@@ -69,7 +69,7 @@ const popup = leadMagnet
       text: `A practical companion to this article, free for small business owners.`,
       href: magnetPath(service.slug, leadMagnet.slug),
       linkText: 'Get it free',
-      secondary: { href: `/${service.slug}`, text: `About ${lowerName(service.name)}` },
+      secondary: { href: `/${service.slug}/`, text: `About ${lowerName(service.name)}` },
     }
   : {
       eyebrow: `${service.name} help`,
@@ -77,7 +77,7 @@ const popup = leadMagnet
       text: `Book a free call and I'll share the biggest ${lowerName(service.name)} opportunities I see for your business.`,
       href: bookHref,
       linkText: 'Book a free call',
-      secondary: { href: `/${service.slug}`, text: `See ${lowerName(service.name)} services` },
+      secondary: { href: `/${service.slug}/`, text: `See ${lowerName(service.name)} services` },
     };
 ---
 
@@ -101,13 +101,13 @@ const popup = leadMagnet
     <header class="container post-container post-header">
       <Breadcrumbs crumbs={crumbs} />
       <p class="post-kicker">
-        <a href={`/blog/category/${category.slug}`}>{category.name}</a>
+        <a href={`/blog/category/${category.slug}/`}>{category.name}</a>
         {type === 'case-study' && <span class="post-type">Case study</span>}
         {type === 'news' && <span class="post-type">News</span>}
       </p>
       <h1 id="post-title">{title}</h1>
       <p class="post-meta">
-        <span>By <a href="/about">{OWNER_NAME}</a></span>
+        <span>By <a href="/about/">{OWNER_NAME}</a></span>
         <span aria-hidden="true">·</span>
         <span>Published <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></span>
         {
@@ -167,7 +167,7 @@ const popup = leadMagnet
           <p>{service.summary}</p>
           <div class="post-service-actions">
             <a class="btn btn-primary" href={bookHref}>Book a free call</a>
-            <a href={`/${service.slug}`}>Explore {lowerName(service.name)} services</a>
+            <a href={`/${service.slug}/`}>Explore {lowerName(service.name)} services</a>
           </div>
         </aside>
 
@@ -181,7 +181,7 @@ const popup = leadMagnet
   <LatestPosts
     posts={related}
     heading="Related articles"
-    viewAllHref={`/blog/category/${category.slug}`}
+    viewAllHref={`/blog/category/${category.slug}/`}
     viewAllText={`More ${category.name} articles`}
     emptyText={`More ${lowerName(category.name)} articles are on the way.`}
   />

@@ -45,7 +45,7 @@ export function toSummary(post: BlogPost): PostSummary {
   return {
     title: titleCase(post.data.title),
     description: post.data.description,
-    href: `/blog/${post.id}`,
+    href: `/blog/${post.id}/`,
     date: post.data.pubDate,
     image: post.data.featuredImage,
     category: { slug: category.slug, name: category.name },

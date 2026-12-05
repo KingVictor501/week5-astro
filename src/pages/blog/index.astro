@@ -22,7 +22,7 @@ const searchText = (post: PostSummary) =>
 
 const crumbs: Crumb[] = [
   { name: 'Home', path: '/' },
-  { name: 'Blog', path: '/blog' },
+  { name: 'Blog', path: '/blog/' },
 ];
 ---
 
@@ -80,7 +80,7 @@ const crumbs: Crumb[] = [
           {
             BLOG_CATEGORIES.map((c) => (
               <li>
-                <a href={`/blog/category/${c.slug}`}>{c.name}</a>
+                <a href={`/blog/category/${c.slug}/`}>{c.name}</a>
               </li>
             ))
           }

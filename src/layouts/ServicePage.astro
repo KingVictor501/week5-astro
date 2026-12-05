@@ -25,7 +25,7 @@ export interface Props {
 
 const { service, content, related, category, posts, spotlight = false } = Astro.props;
 const site = Astro.site!;
-const path = `/${service.slug}`;
+const path = `/${service.slug}/`;
 const bookHref = `${BOOK_A_CALL_PATH}?service=${service.slug}`;
 
 const crumbs: Crumb[] = [
@@ -197,7 +197,7 @@ const serviceData = serviceSchema(
   <LatestPosts
     posts={posts}
     heading={`${category.name} Articles`}
-    viewAllHref={`/blog/category/${category.slug}`}
+    viewAllHref={`/blog/category/${category.slug}/`}
     viewAllText={`All ${category.name} articles`}
     emptyText={`Articles on ${lowerName(category.name)} are on the way.`}
   />
@@ -233,7 +233,7 @@ const serviceData = serviceSchema(
               </span>
               <div>
                 <h3>
-                  <a href={`/${other.slug}`}>{other.name}</a>
+                  <a href={`/${other.slug}/`}>{other.name}</a>
                 </h3>
                 <p>{other.summary}</p>
               </div>

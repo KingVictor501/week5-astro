@@ -16,7 +16,7 @@ export interface Props {
 const {
   posts,
   heading = 'Latest from the blog',
-  viewAllHref = '/blog',
+  viewAllHref = '/blog/',
   viewAllText = 'View all articles',
   emptyText = 'New articles on AI, automation, web development, and AI search for small businesses are on the way.',
 } = Astro.props;
@@ -60,7 +60,7 @@ const formatDate = (date: Date) =>
         </ul>
       ) : (
         <p class="empty">
-          {emptyText} In the meantime, <a href="/blog">browse the blog</a>.
+          {emptyText} In the meantime, <a href="/blog/">browse the blog</a>.
         </p>
       )
     }

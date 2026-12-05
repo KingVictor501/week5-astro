@@ -145,7 +145,7 @@ export default function LeadMagnetForm({ magnet, service, contactEmail }: Props)
         )}
         <p>
           Want help putting it to work?{' '}
-          <a href={`/book-a-call?service=${service.slug}`}>Book a free {lowerName(service.name)} call</a>.
+          <a href={`/book-a-call/?service=${service.slug}`}>Book a free {lowerName(service.name)} call</a>.
         </p>
       </div>
     );

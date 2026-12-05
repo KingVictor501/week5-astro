@@ -4,8 +4,8 @@ import { pagePath } from '../lib/path';
 
 const current = pagePath(Astro.url);
 const isCurrent = (href: string) => current === href;
-const isSection = (href: string) => current === href || current.startsWith(`${href}/`);
-const onServicePage = SERVICES.some((s) => isCurrent(`/${s.slug}`));
+const isSection = (href: string) => current.startsWith(href);
+const onServicePage = SERVICES.some((s) => isCurrent(`/${s.slug}/`));
 ---
 
 <header class="site-header" data-site-header>
@@ -50,7 +50,7 @@ const onServicePage = SERVICES.some((s) => isCurrent(`/${s.slug}`));
             {
               SERVICES.map((service) => (
                 <li>
-                  <a href={`/${service.slug}`} aria-current={isCurrent(`/${service.slug}`) ? 'page' : undefined}>
+                  <a href={`/${service.slug}/`} aria-current={isCurrent(`/${service.slug}/`) ? 'page' : undefined}>
                     {service.name}
                   </a>
                 </li>
@@ -59,10 +59,10 @@ const onServicePage = SERVICES.some((s) => isCurrent(`/${s.slug}`));
           </ul>
         </li>
         <li>
-          <a href="/about" aria-current={isCurrent('/about') ? 'page' : undefined}>About</a>
+          <a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a>
         </li>
         <li>
-          <a href="/blog" aria-current={isCurrent('/blog') ? 'page' : isSection('/blog') ? 'true' : undefined}>Blog</a>
+          <a href="/blog/" aria-current={isCurrent('/blog/') ? 'page' : isSection('/blog/') ? 'true' : undefined}>Blog</a>
         </li>
         <li class="nav-cta">
           <a class="btn btn-primary" href={BOOK_A_CALL_PATH} aria-current={isCurrent(BOOK_A_CALL_PATH) ? 'page' : undefined}>

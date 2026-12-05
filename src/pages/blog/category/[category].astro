@@ -24,10 +24,10 @@ export const getStaticPaths = (async () =>
 const { category, service, posts } = Astro.props;
 const longTitle = `${category.name} Articles for Small Businesses`;
 const title = longTitle.length <= 60 ? longTitle : `${category.name} Articles`;
-const path = `/blog/category/${category.slug}`;
+const path = `/blog/category/${category.slug}/`;
 const crumbs: Crumb[] = [
   { name: 'Home', path: '/' },
-  { name: 'Blog', path: '/blog' },
+  { name: 'Blog', path: '/blog/' },
   { name: category.name, path },
 ];
 ---
@@ -41,7 +41,7 @@ const crumbs: Crumb[] = [
       <h1 id="category-title">{category.name} Articles</h1>
       <p class="category-intro">{category.intro}</p>
       <p class="category-service">
-        Want hands-on help? <a href={`/${service.slug}`}>Explore {lowerName(service.name)} services</a>
+        Want hands-on help? <a href={`/${service.slug}/`}>Explore {lowerName(service.name)} services</a>
       </p>
     </div>
   </section>
@@ -49,7 +49,7 @@ const crumbs: Crumb[] = [
   <LatestPosts
     posts={posts}
     heading={`All ${category.name} articles`}
-    viewAllHref="/blog"
+    viewAllHref="/blog/"
     viewAllText="All articles"
     emptyText={`${category.name} articles are on the way.`}
   />

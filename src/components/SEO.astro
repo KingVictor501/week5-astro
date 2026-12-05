@@ -22,8 +22,8 @@ const TITLE_MAX = 60;
 const branded = `${title} | ${SITE_TITLE}`;
 const fullTitle = bareTitle || title === SITE_TITLE || branded.length > TITLE_MAX ? title : branded;
 
-// No ".html" and no trailing slash (except the homepage), so canonical URLs
-// match the sitemap entries and the URLs Vercel serves.
+// Always ends in "/" (trailingSlash: always), so canonical URLs match the sitemap
+// entries and the folder URLs the host serves.
 const canonical = new URL(pagePath(Astro.url), Astro.site);
 const imageURL = new URL(image.src, Astro.site);
 ---

@@ -10,13 +10,11 @@ export const GET: APIRoute = async ({ site }) => {
     title: `${SITE_TITLE} Blog`,
     description: SITE_DESCRIPTION,
     site: site!,
-    // Matches trailingSlash: 'never' in astro.config.mjs.
-    trailingSlash: false,
     items: posts.map((post) => ({
       title: titleCase(post.data.title),
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: `/blog/${post.id}`,
+      link: `/blog/${post.id}/`,
       categories: [categoryFor(post.data.category).name, ...post.data.tags],
     })),
     customData: '<language>en-us</language>',

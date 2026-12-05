@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
         {
           SERVICES.map((service) => (
             <li>
-              <a href={`/${service.slug}`}>{service.name}</a>
+              <a href={`/${service.slug}/`}>{service.name}</a>
             </li>
           ))
         }
@@ -29,8 +29,8 @@ const year = new Date().getFullYear();
     <nav aria-labelledby="footer-company">
       <h2 id="footer-company" class="footer-heading">Company</h2>
       <ul role="list">
-        <li><a href="/about">About</a></li>
-        <li><a href="/blog">Blog</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/blog/">Blog</a></li>
         <li><a href={BOOK_A_CALL_PATH}>Book a Call</a></li>
       </ul>
     </nav>

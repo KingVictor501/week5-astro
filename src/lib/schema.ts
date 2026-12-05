@@ -100,7 +100,7 @@ export function itemListSchema(items: { name: string; path: string }[], site: UR
 
 export interface Crumb {
   name: string;
-  /** Root-relative path, e.g. "/paid-search". */
+  /** Root-relative path, e.g. "/paid-search/". */
   path: string;
 }
 
@@ -146,7 +146,7 @@ export function serviceSchema(
   };
 }
 
-export const personId = (site: URL) => `${new URL('/about', site).href}#person`;
+export const personId = (site: URL) => `${new URL('/about/', site).href}#person`;
 
 export interface PersonCredential {
   name: string;
@@ -185,7 +185,7 @@ export function personSchema(
     name,
     jobTitle,
     description,
-    url: new URL('/about', site).href,
+    url: new URL('/about/', site).href,
     ...(image && { image }),
     worksFor: { '@id': organizationId(site) },
     alumniOf: alumniOf.map((school) => ({
@@ -245,7 +245,7 @@ export function blogPostingSchema(
     image: [image],
     datePublished: datePublished.toISOString(),
     dateModified: (dateModified ?? datePublished).toISOString(),
-    author: { '@type': 'Person', '@id': personId(site), name: authorName, url: new URL('/about', site).href },
+    author: { '@type': 'Person', '@id': personId(site), name: authorName, url: new URL('/about/', site).href },
     publisher: { '@id': organizationId(site) },
     articleSection: section,
     ...(keywords.length > 0 && { keywords: keywords.join(', ') }),
