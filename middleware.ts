@@ -12,7 +12,7 @@
 //
 // This only runs on Vercel. `astro dev` and `astro preview` show the normal site.
 
-const MAINTENANCE = true;
+const MAINTENANCE = false;
 
 const BYPASS_COOKIE = 'site_preview';
 
