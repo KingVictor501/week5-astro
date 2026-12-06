@@ -9,7 +9,7 @@ import Hero from '../components/Hero.astro';
 import JsonLd from '../components/JsonLd.astro';
 import LatestPosts, { type PostSummary } from '../components/home/LatestPosts.astro';
 import ServiceIcon from '../components/home/ServiceIcon.astro';
-import { BOOK_A_CALL_PATH, lowerName, magnetPath, type BlogCategory, type Service } from '../consts';
+import { BLOG_ENABLED, BOOK_A_CALL_PATH, lowerName, magnetPath, type BlogCategory, type Service } from '../consts';
 import { serviceSchema, type Crumb } from '../lib/schema';
 import BaseLayout from './BaseLayout.astro';
 
@@ -194,13 +194,15 @@ const serviceData = serviceSchema(
 
   <Faq heading={content.faq.heading} items={content.faq.items} />
 
-  <LatestPosts
-    posts={posts}
-    heading={`${category.name} Articles`}
-    viewAllHref={`/blog/category/${category.slug}/`}
-    viewAllText={`All ${category.name} articles`}
-    emptyText={`Articles on ${lowerName(category.name)} are on the way.`}
-  />
+  {BLOG_ENABLED && (
+    <LatestPosts
+      posts={posts}
+      heading={`${category.name} Articles`}
+      viewAllHref={`/blog/category/${category.slug}/`}
+      viewAllText={`All ${category.name} articles`}
+      emptyText={`Articles on ${lowerName(category.name)} are on the way.`}
+    />
+  )}
 
   <section class="section svc-alt" aria-labelledby="resources-title">
     <div class="container">

@@ -144,6 +144,14 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   },
 ];
 
+/**
+ * The blog is hidden for now. While false, no blog links, sections, or RSS link appear anywhere.
+ * The blog routes are also switched off by their underscore prefix (Astro skips files and folders
+ * that start with "_"): src/pages/_blog and src/pages/_rss.xml.ts. To bring the blog back, set
+ * this to true AND rename those back to src/pages/blog and src/pages/rss.xml.ts.
+ */
+export const BLOG_ENABLED = false;
+
 export const BOOK_A_CALL_PATH = '/book-a-call/';
 
 /** Lead magnet formats, and how each reads in a sentence ("Get the free checklist"). */

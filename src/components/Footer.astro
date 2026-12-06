@@ -1,5 +1,5 @@
 ---
-import { BOOK_A_CALL_PATH, SERVICE_AREA, SERVICES, SITE_TITLE, SOCIAL_LINKS } from '../consts';
+import { BLOG_ENABLED, BOOK_A_CALL_PATH, SERVICE_AREA, SERVICES, SITE_TITLE, SOCIAL_LINKS } from '../consts';
 
 const year = new Date().getFullYear();
 ---
@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
       <h2 id="footer-company" class="footer-heading">Company</h2>
       <ul role="list">
         <li><a href="/about/">About</a></li>
-        <li><a href="/blog/">Blog</a></li>
+        {BLOG_ENABLED && <li><a href="/blog/">Blog</a></li>}
         <li><a href={BOOK_A_CALL_PATH}>Book a Call</a></li>
       </ul>
     </nav>

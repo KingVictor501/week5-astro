@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import JsonLd from '../components/JsonLd.astro';
 import SEO, { type Props as SEOProps } from '../components/SEO.astro';
-import { DEFAULT_OG_IMAGE, OWNER_NAME, SERVICE_AREA, SERVICES, SITE_DESCRIPTION, SITE_TITLE, SOCIAL_LINKS } from '../consts';
+import { BLOG_ENABLED, DEFAULT_OG_IMAGE, OWNER_NAME, SERVICE_AREA, SERVICES, SITE_DESCRIPTION, SITE_TITLE, SOCIAL_LINKS } from '../consts';
 import { pagePath } from '../lib/path';
 import {
   breadcrumbSchema,
@@ -104,7 +104,7 @@ const graph = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} Blog`} href={new URL('/rss.xml', Astro.site)} />
+    {BLOG_ENABLED && <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} Blog`} href={new URL('/rss.xml', Astro.site)} />}
 
     {/* Follows the device's light/dark setting (no site toggle). Runs before first paint (no flash),
         again after every View Transition swap, and live when the device switches modes.

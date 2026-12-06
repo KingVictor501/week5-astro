@@ -18,6 +18,7 @@ import {
 } from '../../../lib/lead';
 import './LeadForm.css';
 import { titleCase } from '../../../lib/titleCase';
+import { BLOG_ENABLED } from '../../../consts';
 
 interface Props {
   services: { value: string; label: string }[];
@@ -149,9 +150,11 @@ export default function BookCallForm({ services, callLength, replyTime, contactE
         </ol>
         <p>While you wait:</p>
         <ul>
-          <li>
-            <a href="/blog/">Read practical marketing articles on the blog</a>
-          </li>
+          {BLOG_ENABLED && (
+            <li>
+              <a href="/blog/">Read practical marketing articles on the blog</a>
+            </li>
+          )}
           <li>
             <a href="/#roi-calculator">Estimate what wasted ad spend may be costing you</a>
           </li>

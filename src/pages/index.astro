@@ -8,12 +8,12 @@ import ServiceCards from '../components/home/ServiceCards.astro';
 import WhoIHelp from '../components/home/WhoIHelp.astro';
 import ServiceArea from '../components/ServiceArea.astro';
 import RoiCalculator from '../components/islands/preact/RoiCalculator';
-import { BOOK_A_CALL_PATH, CALL_LENGTH, listJoin, magnetPath, SERVICE_AREA, SERVICES, SITE_TITLE } from '../consts';
+import { BLOG_ENABLED, BOOK_A_CALL_PATH, CALL_LENGTH, listJoin, magnetPath, SERVICE_AREA, SERVICES, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLatestPosts } from '../lib/blog';
 import type { FaqItem } from '../lib/schema';
 
-const latestPosts = await getLatestPosts(3);
+const latestPosts = BLOG_ENABLED ? await getLatestPosts(3) : [];
 
 // Answer-first FAQs: each answer opens with a direct, quotable sentence. The same items feed the
 // FAQPage JSON-LD in BaseLayout, so the markup always matches the visible text.
@@ -97,7 +97,7 @@ const faq: FaqItem[] = [
     </div>
   </section>
 
-  <LatestPosts posts={latestPosts} />
+  {BLOG_ENABLED && <LatestPosts posts={latestPosts} />}
   <ServiceArea alt />
   <Faq heading="Questions small business owners ask" items={faq} />
   <CtaBand />
