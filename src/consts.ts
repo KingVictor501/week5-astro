@@ -152,6 +152,9 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
  */
 export const BLOG_ENABLED = false;
 
+/** Show the "Back Soon" maintenance page in place of every page. See src/middleware.ts. */
+export const MAINTENANCE_MODE = true;
+
 export const BOOK_A_CALL_PATH = '/book-a-call/';
 
 /** Lead magnet formats, and how each reads in a sentence ("Get the free checklist"). */
