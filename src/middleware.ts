@@ -43,9 +43,11 @@ const PAGE = `<!doctype html>
   /* Always light: white and neutral grays, with teal as the only accent color. */
   :root {
     color-scheme: light;
-    --bg: #f6f7f9; --surface: #ffffff; --card: #f9fafb; --line: #e5e7eb;
+    --bg: #f6f7f9; --surface: #ffffff; --line: #e5e7eb;
     --heading: #1f2328; --text: #374151; --muted: #6b7280; --primary: #0e6b66;
     --badge-bg: #f3f4f6; --badge-text: #4b5563;
+    --raise: 0 1px 2px rgb(16 24 40 / 0.1), 0 4px 10px rgb(16 24 40 / 0.1);
+    --raise-card: 0 1px 2px rgb(16 24 40 / 0.08), 0 6px 14px rgb(16 24 40 / 0.1), 0 14px 28px rgb(16 24 40 / 0.08);
   }
   * { box-sizing: border-box; }
   body {
@@ -75,7 +77,7 @@ const PAGE = `<!doctype html>
   }
   .countdown li {
     min-width: clamp(3.75rem, 19vw, 4.75rem); padding: 0.75rem 0.375rem; border-radius: 0.75rem;
-    background: var(--card); border: 1px solid var(--line);
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--raise);
   }
   .countdown strong {
     display: block; color: var(--primary); font-size: clamp(1.75rem, 6vw, 2.5rem);
@@ -90,7 +92,7 @@ const PAGE = `<!doctype html>
   }
   .teasers li {
     position: relative; overflow: hidden; padding: 1rem 1.125rem 1.125rem; border-radius: 0.75rem;
-    background: var(--card); border: 1px solid var(--line);
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--raise-card);
     animation: rise 0.6s ease-out both;
   }
   .teasers li::after {
