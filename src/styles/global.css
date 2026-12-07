@@ -93,6 +93,29 @@
   }
 }
 
+/* Interactive items (the homepage checkup and ROI calculator, and the six service demos)
+   keep the original "Sea Glass" colors inside them, so they read as tools, not forms.
+   The rest of the site uses the neutral palette above. */
+.demo,
+.roi-card,
+.mobile-collapse-toggle {
+  --color-surface: #edf3ef;
+  --color-surface-raised: #ffffff;
+  --color-sky: #dcefee;
+  --color-text: #24302f;
+  --color-text-muted: #4f5e5b;
+  --color-heading: #1c2826;
+  --color-border: #d6e0db;
+  --color-border-strong: #748783;
+  --color-link: #0d6661;
+  --color-link-hover: #0a4f4b;
+  --color-secondary: #a93c2f;
+  --color-secondary-soft: #f9e3df;
+  --color-accent: #7a5713;
+  --color-accent-soft: #f2e6c9;
+  --color-focus: #a93c2f;
+}
+
 /* ==========================================================================
    Base
    ========================================================================== */

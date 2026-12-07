@@ -1,0 +1,89 @@
+---
+/**
+ * Wraps an interactive item so phones show it collapsed behind a bar with its title.
+ * Tablets and desktops always show the item open, with no bar.
+ *
+ * The item stays in the page HTML on every device and is only hidden visually on phones,
+ * so Google sees the same content on mobile and desktop (mobile-first indexing).
+ * Wrapped islands should use client:idle, not client:visible: an island that starts hidden
+ * never counts as "visible", so it would not load when the panel opens.
+ * Without JavaScript the item is always shown, since the bar couldn't open it.
+ */
+interface Props {
+  /** The item's own title, shown on the phone bar. */
+  title: string;
+}
+
+const { title } = Astro.props;
+const id = `collapse-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class="mobile-collapse" data-mobile-collapse>
+  <button type="button" class="mobile-collapse-toggle" aria-expanded="false" aria-controls={id}>
+    <span>{title}</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </button>
+  <div class="mobile-collapse-panel" id={id}>
+    <slot />
+  </div>
+</div>
+
+<script>
+  // One delegated listener survives View Transition page swaps.
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>('.mobile-collapse-toggle');
+    if (!button) return;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    button.closest('[data-mobile-collapse]')?.classList.toggle('is-open', open);
+  });
+</script>
+
+<style>
+  .mobile-collapse-toggle {
+    display: none;
+  }
+
+  @media (max-width: 47.99rem) {
+    /* Only collapse once JS is running (BaseLayout's theme script sets data-theme). */
+    :global(:root[data-theme]) .mobile-collapse-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      width: 100%;
+      min-height: 3.25rem;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border);
+      border-left: 5px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-heading);
+      font: inherit;
+      font-weight: var(--weight-bold);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mobile-collapse-toggle svg {
+      flex: none;
+      color: var(--color-primary);
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    .mobile-collapse.is-open .mobile-collapse-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .mobile-collapse.is-open .mobile-collapse-toggle {
+      margin-bottom: var(--space-3);
+    }
+
+    :global(:root[data-theme]) .mobile-collapse:not(.is-open) .mobile-collapse-panel {
+      display: none;
+    }
+  }
+</style>

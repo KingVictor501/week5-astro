@@ -8,6 +8,7 @@ import ServiceCards from '../components/home/ServiceCards.astro';
 import WhoIHelp from '../components/home/WhoIHelp.astro';
 import ServiceArea from '../components/ServiceArea.astro';
 import RoiCalculator from '../components/islands/preact/RoiCalculator';
+import MobileCollapse from '../components/MobileCollapse.astro';
 import { BLOG_ENABLED, BOOK_A_CALL_PATH, CALL_LENGTH, listJoin, magnetPath, SERVICE_AREA, SERVICES, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLatestPosts } from '../lib/blog';
@@ -80,20 +81,25 @@ const faq: FaqItem[] = [
       { href: '#services', label: 'See Services' },
     ]}
   >
-    {/* Interactive marketing checkup: Preact island, server-rendered, hydrated when visible. */}
-    <MarketingCheckup slot="media" client:visible />
+    {/* Interactive marketing checkup: Preact island, server-rendered, hydrated when the browser is idle
+        (collapsed behind a bar on phones; see MobileCollapse). */}
+    <MobileCollapse slot="media" title="Free 60-Second Marketing Checkup">
+      <MarketingCheckup client:idle />
+    </MobileCollapse>
   </Hero>
   <WhoIHelp />
   <ServiceCards services={SERVICES} />
 
-  {/* ROI calculator: Preact island, hydrated only when scrolled into view. */}
+  {/* ROI calculator: Preact island, hydrated when the browser is idle (collapsed on phones). */}
   <section id="roi-calculator" class="section roi" aria-labelledby="roi-title">
     <div class="container">
-      <RoiCalculator
-        client:visible
-        ctaHref={`${BOOK_A_CALL_PATH}?service=paid-search`}
-        resource={{ href: magnetPath('paid-search', 'google-ads-audit-checklist'), label: 'Get the free Google Ads Audit Checklist' }}
-      />
+      <MobileCollapse title="How Much Are You Losing to Bad Ad Practices?">
+        <RoiCalculator
+          client:idle
+          ctaHref={`${BOOK_A_CALL_PATH}?service=paid-search`}
+          resource={{ href: magnetPath('paid-search', 'google-ads-audit-checklist'), label: 'Get the free Google Ads Audit Checklist' }}
+        />
+      </MobileCollapse>
     </div>
   </section>
 
