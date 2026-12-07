@@ -38,7 +38,6 @@ const PAGE = `<!doctype html>
 <meta name="robots" content="noindex">
 <title>Coming Soon | Doc's Digital Consulting</title>
 <meta name="description" content="Something new is coming to Gulf Coast businesses from Doc's Digital Consulting.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   /* Always light: white and neutral grays, with teal as the only accent color. */
   :root {
