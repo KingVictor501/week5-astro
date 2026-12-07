@@ -34,23 +34,18 @@ const PAGE = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex">
 <title>Coming Soon | Doc's Digital Consulting</title>
 <meta name="description" content="Something new is coming to Nature Coast businesses from Doc's Digital Consulting.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+  /* Always light: white and neutral grays, with teal as the only accent color. */
   :root {
-    color-scheme: light dark;
-    --bg: #fbfbf7; --surface: #edf3ef; --card: #ffffff; --text: #24302f; --muted: #4f5e5b;
-    --heading: #1c2826; --primary: #0e6b66; --accent: #7a5713; --accent-soft: #f2e6c9;
-    --line: #d5e2dc;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #11201f; --surface: #162927; --card: #1c3230; --text: #e3efed; --muted: #a9bfbb;
-      --heading: #f2f8f7; --primary: #56cdbf; --accent: #e9c27a; --accent-soft: #33291a;
-      --line: #2a4441;
-    }
+    color-scheme: light;
+    --bg: #f6f7f9; --surface: #ffffff; --card: #f9fafb; --line: #e5e7eb;
+    --heading: #1f2328; --text: #374151; --muted: #6b7280; --primary: #0e6b66;
+    --badge-bg: #f3f4f6; --badge-text: #4b5563;
   }
   * { box-sizing: border-box; }
   body {
@@ -61,10 +56,11 @@ const PAGE = `<!doctype html>
   main {
     width: 100%; max-width: 56rem; padding: 2.5rem clamp(1rem, 4vw, 1.5rem); text-align: center;
     background: var(--surface); border-radius: 1rem; border-top: 6px solid var(--primary);
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 32px rgb(16 24 40 / 0.08);
   }
   .badge {
     display: inline-block; margin: 0 0 1.25rem; padding: 0.25rem 0.875rem; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent); font-size: 0.875rem; font-weight: 600;
+    background: var(--badge-bg); color: var(--badge-text); font-size: 0.875rem; font-weight: 600;
   }
   h1 {
     margin: 0 auto 1.75rem; max-width: 20ch; color: var(--heading);
@@ -99,15 +95,15 @@ const PAGE = `<!doctype html>
   }
   .teasers li::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--primary) 10%, transparent) 50%, transparent 65%);
+    background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--primary) 6%, transparent) 50%, transparent 65%);
     transform: translateX(-100%); animation: shimmer 4s ease-in-out infinite;
   }
   .num {
     display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.375rem;
-    color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--primary); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em;
   }
   .num svg { width: 0.875rem; height: 0.875rem; }
-  .teasers p { margin: 0; color: var(--heading); font-size: 1rem; line-height: 1.45; }
+  .teasers p { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.45; }
   @keyframes rise { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
   @keyframes shimmer { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
   @media (prefers-reduced-motion: reduce) {

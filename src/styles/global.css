@@ -1,41 +1,40 @@
 /* ==========================================================================
    Design tokens
-   Light theme on :root; dark theme on [data-theme='dark'], which the inline
-   script in BaseLayout sets from the device setting (prefers-color-scheme).
-   The media query below covers visitors with JS off.
+   One light theme for every visitor (no dark mode).
    All text/background pairs meet WCAG 2.2 AA (4.5:1 body, 3:1 UI).
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Color: "Sea Glass", a Gulf Coast palette. Sea-glass teal for action, coral and
-     driftwood sand as warm accents, soft sky-to-sand washes. No corporate navy. */
-  --color-bg: #fbfbf7;
-  --color-surface: #edf3ef;
+  /* Color: white and neutral grays, with sea-glass teal as the only accent.
+     Red is used only for errors. */
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
   --color-surface-raised: #ffffff;
-  --color-sky: #dcefee;
-  --color-text: #24302f;
-  --color-text-muted: #4f5e5b;
-  --color-heading: #1c2826;
-  --color-border: #d6e0db;
-  --color-border-strong: #748783;
-  --color-link: #0d6661;
-  --color-link-hover: #0a4f4b;
+  --color-sky: #f6f7f9;
+  --color-text: #374151;
+  --color-text-muted: #5f6672;
+  --color-heading: #1f2328;
+  --color-border: #e5e7eb;
+  --color-border-strong: #858b94;
+  --color-link: #0e6b66;
+  --color-link-hover: #0a524e;
   --color-primary: #0e6b66;
   --color-primary-hover: #0a524e;
   --color-on-primary: #ffffff;
-  --color-secondary: #a93c2f;
-  --color-secondary-soft: #f9e3df;
+  /* Former coral and sand accents now map to teal and neutral gray. */
+  --color-secondary: #0e6b66;
+  --color-secondary-soft: #f3f4f6;
   --color-on-secondary: #ffffff;
-  --color-accent: #7a5713;
-  --color-accent-soft: #f2e6c9;
-  --color-focus: #a93c2f;
+  --color-accent: #4b5563;
+  --color-accent-soft: #f3f4f6;
+  --color-focus: #0e6b66;
   --color-error: #b42318;
-  --color-header-bg: rgb(251 251 247 / 0.92);
-  /* Hero wash (late-afternoon sky fading to sand) and the call-to-action band. */
-  --gradient-hero: linear-gradient(180deg, var(--color-sky) 0%, var(--color-bg) 100%);
-  --gradient-band: linear-gradient(100deg, #0e6b66 0%, #1f7a72 100%);
+  --color-header-bg: rgb(255 255 255 / 0.92);
+  /* Hero wash (white fading to light gray) and the teal call-to-action band. */
+  --gradient-hero: linear-gradient(180deg, var(--color-bg) 0%, var(--color-sky) 100%);
+  --gradient-band: linear-gradient(100deg, #0e6b66 0%, #0f625d 100%);
   --color-on-band: #ffffff;
 
   /* Typography (system fonts: zero network cost, no layout shift) */
@@ -73,9 +72,9 @@
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px rgb(28 40 38 / 0.08);
-  --shadow-md: 0 4px 12px rgb(28 40 38 / 0.1), 0 1px 3px rgb(28 40 38 / 0.08);
-  --shadow-lg: 0 12px 32px rgb(28 40 38 / 0.14), 0 2px 6px rgb(28 40 38 / 0.08);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.08);
+  --shadow-md: 0 4px 12px rgb(16 24 40 / 0.1), 0 1px 3px rgb(16 24 40 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(16 24 40 / 0.14), 0 2px 6px rgb(16 24 40 / 0.08);
 
   /* Layout */
   --container-max: 72rem;
@@ -91,67 +90,6 @@
 @media (min-width: 48rem) {
   :root {
     --container-pad: var(--space-6);
-  }
-}
-
-:root[data-theme='dark'] {
-  /* "Evening on the water": deep sea-glass teal, not navy. */
-  color-scheme: dark;
-  --color-bg: #11201f;
-  --color-surface: #162927;
-  --color-surface-raised: #1c3331;
-  --color-sky: #173533;
-  --color-text: #e3efed;
-  --color-text-muted: #a9bfbb;
-  --color-heading: #f2f8f7;
-  --color-border: #2a4442;
-  --color-border-strong: #6f8f8a;
-  --color-link: #7fd8cd;
-  --color-link-hover: #b5ebe4;
-  --color-primary: #56cdbf;
-  --color-primary-hover: #84ddd2;
-  --color-on-primary: #04201d;
-  --color-secondary: #ff9a86;
-  --color-secondary-soft: #3b2420;
-  --color-on-secondary: #2b0d05;
-  --color-accent: #e9c27a;
-  --color-accent-soft: #33291a;
-  --color-focus: #ff9a86;
-  --color-error: #ff9b8f;
-  --color-header-bg: rgb(17 32 31 / 0.92);
-  --gradient-band: linear-gradient(100deg, #0e6b66 0%, #135f5a 100%);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35);
-}
-
-/* No-JS fallback: follow the OS setting when the theme script never ran. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --color-bg: #11201f;
-    --color-surface: #162927;
-    --color-surface-raised: #1c3331;
-    --color-sky: #173533;
-    --color-text: #e3efed;
-    --color-text-muted: #a9bfbb;
-    --color-heading: #f2f8f7;
-    --color-border: #2a4442;
-    --color-border-strong: #6f8f8a;
-    --color-link: #7fd8cd;
-    --color-link-hover: #b5ebe4;
-    --color-primary: #56cdbf;
-    --color-primary-hover: #84ddd2;
-    --color-on-primary: #04201d;
-    --color-secondary: #ff9a86;
-    --color-secondary-soft: #3b2420;
-  --color-on-secondary: #2b0d05;
-    --color-accent: #e9c27a;
-    --color-accent-soft: #33291a;
-    --color-focus: #ff9a86;
-    --color-error: #ff9b8f;
-    --color-header-bg: rgb(17 32 31 / 0.92);
-    --gradient-band: linear-gradient(100deg, #0e6b66 0%, #135f5a 100%);
   }
 }
 

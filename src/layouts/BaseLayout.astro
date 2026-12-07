@@ -99,27 +99,26 @@ const graph = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    {/* Light only: also asks Chrome-based browsers not to force-darken the site. */}
+    <meta name="color-scheme" content="only light" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {BLOG_ENABLED && <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} Blog`} href={new URL('/rss.xml', Astro.site)} />}
 
-    {/* Follows the device's light/dark setting (no site toggle). Runs before first paint (no flash),
-        again after every View Transition swap, and live when the device switches modes.
-        data-theme also tells CSS that JS is running (the header menu relies on it). */}
+    {/* The site has one light theme. This sets data-theme="light" before first paint and after
+        every View Transition swap; data-theme also tells CSS that JS is running (the header
+        menu relies on it). */}
     <script is:inline>
       (() => {
-        const query = window.matchMedia('(prefers-color-scheme: dark)');
         const applyTheme = () => {
-          document.documentElement.dataset.theme = query.matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = 'light';
         };
         applyTheme();
         if (!window.__themeListener) {
           window.__themeListener = true;
           document.addEventListener('astro:after-swap', applyTheme);
-          query.addEventListener('change', applyTheme);
           // Clear the choice saved by the old dark-mode toggle; it is no longer used.
           try {
             localStorage.removeItem('theme');

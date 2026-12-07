@@ -171,13 +171,7 @@
 /* Paragraph currently being read (only when "Follow along" is on). */
 .prose [data-listen-current] {
   border-radius: var(--radius-sm);
-  background: #fff1c2;
-  box-shadow: 0 0 0 0.3em #fff1c2;
-  color: #1c2826;
-}
-
-:root[data-theme='dark'] .prose [data-listen-current] {
-  background: #3b3416;
-  box-shadow: 0 0 0 0.3em #3b3416;
-  color: #f1f5fb;
+  background: #e3f1ef;
+  box-shadow: 0 0 0 0.3em #e3f1ef;
+  color: #1f2328;
 }

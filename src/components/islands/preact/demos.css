@@ -695,13 +695,13 @@
   text-align: center;
 }
 
-.week-art-0 { background: linear-gradient(135deg, #0e6b66, #1f7a72); }
-.week-art-1 { background: linear-gradient(135deg, #a93c2f, #8a3226); }
-.week-art-2 { background: linear-gradient(135deg, #5b4510, #7a5713); }
+.week-art-0 { background: linear-gradient(135deg, #0e6b66, #0f625d); }
+.week-art-1 { background: linear-gradient(135deg, #374151, #1f2328); }
+.week-art-2 { background: linear-gradient(135deg, #4b5563, #374151); }
 .week-art-3 { background: linear-gradient(135deg, #0a524e, #0e6b66); }
-.week-art-4 { background: linear-gradient(135deg, #8a3226, #a93c2f); }
-.week-art-5 { background: linear-gradient(135deg, #24302f, #3c4a47); }
-.week-art-6 { background: linear-gradient(135deg, #4f5e5b, #24302f); }
+.week-art-4 { background: linear-gradient(135deg, #1f2328, #374151); }
+.week-art-5 { background: linear-gradient(135deg, #0f625d, #0a524e); }
+.week-art-6 { background: linear-gradient(135deg, #5f6672, #374151); }
 
 .week-caption {
   margin: var(--space-2) 0 0;
