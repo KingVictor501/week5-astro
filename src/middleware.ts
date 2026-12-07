@@ -22,11 +22,11 @@ const LAUNCH_UTC = '2027-02-08T05:00:00Z';
 // One line per service. They hint at what's coming without naming the services.
 const TEASERS = [
   'Be the answer when your customers ask ChatGPT who to call.',
-  'A website that works as hard as you do, even after you close.',
+  'A website that finally makes your phone ring.',
   'Ads that stop paying for clicks that never call.',
-  'Posts your neighbors actually stop scrolling for.',
-  'Finally see which marketing brings in real customers.',
-  'Never miss another call, even when you are on a job.',
+  'Stop posting into the void with nothing to show for it.',
+  'Stop guessing which marketing is worth the money.',
+  'Every missed call answered, even with your hands full on a job.',
 ];
 
 const PAGE = `<!doctype html>
