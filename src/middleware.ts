@@ -37,7 +37,7 @@ const PAGE = `<!doctype html>
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex">
 <title>Coming Soon | Doc's Digital Consulting</title>
-<meta name="description" content="Something new is coming to Nature Coast businesses from Doc's Digital Consulting.">
+<meta name="description" content="Something new is coming to Gulf Coast businesses from Doc's Digital Consulting.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   /* Always light: white and neutral grays, with teal as the only accent color. */
@@ -124,7 +124,7 @@ const PAGE = `<!doctype html>
     <path d="M4 30c9-8 17-8 26 0s17 8 26 0 17-8 26 0 17 8 26 0" opacity="0.55"/>
   </svg>
   <p class="badge">Doc's Digital Consulting</p>
-  <h1>Something New Is Coming to Nature Coast Businesses</h1>
+  <h1>Something New Is Coming to Gulf Coast Businesses</h1>
 
   <ul class="countdown" role="timer" aria-label="Time until launch" data-countdown hidden>
     <li><strong data-unit="days">00</strong><span>Days</span></li>
