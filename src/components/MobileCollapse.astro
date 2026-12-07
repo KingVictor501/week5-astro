@@ -65,7 +65,11 @@ const id = `collapse-${Math.random().toString(36).slice(2, 9)}`;
       font-weight: var(--weight-bold);
       text-align: left;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-raise);
+    }
+
+    :global(:root[data-theme]) .mobile-collapse-toggle:active {
+      box-shadow: var(--shadow-press);
     }
 
     .mobile-collapse-toggle svg {

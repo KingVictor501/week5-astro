@@ -8,7 +8,7 @@
   border: 1px solid var(--color-border);
   border-radius: 1.5rem;
   background: var(--color-surface-raised);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-island);
   font-size: var(--text-sm);
 }
 
@@ -70,6 +70,7 @@
 .demo-seg button[aria-pressed='true'] {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  box-shadow: var(--shadow-raise);
 }
 
 .demo-seg button:hover:not([aria-pressed='true']) {
@@ -87,10 +88,21 @@
   font: inherit;
   font-weight: var(--weight-bold);
   cursor: pointer;
+  box-shadow: var(--shadow-raise);
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .demo-btn:hover {
   background: var(--color-surface);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raise-hover);
+}
+
+.demo-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-press);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -501,6 +513,20 @@
   font-weight: var(--weight-semibold);
   text-align: left;
   cursor: pointer;
+  box-shadow: var(--shadow-raise);
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.pick-choices button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raise-hover);
+}
+
+.pick-choices button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-press);
 }
 
 .pick-choices button:hover {
@@ -588,6 +614,20 @@
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   cursor: pointer;
+  box-shadow: var(--shadow-raise);
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.term-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-raise-hover);
+}
+
+.term-actions button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-press);
 }
 
 .term-actions button[aria-pressed='true'] {

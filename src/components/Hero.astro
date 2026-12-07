@@ -29,7 +29,7 @@ const { eyebrow, heading, text, badge, ctas, crumbs } = Astro.props;
         <div class="hero-ctas">
           {
             ctas.map((cta) => (
-              <a class:list={['btn', 'btn-lg', cta.primary ? 'btn-primary' : 'btn-secondary']} href={cta.href}>
+              <a class:list={['btn', 'btn-lg', cta.primary ? 'btn-primary' : 'btn-secondary', { 'btn-book': cta.label === 'Book a Call' }]} href={cta.href}>
                 {cta.label}
               </a>
             ))

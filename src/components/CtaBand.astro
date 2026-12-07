@@ -21,7 +21,7 @@ const {
       <h2 id="cta-title">{titleCase(heading)}</h2>
       <p>{text}</p>
     </div>
-    <a class="btn btn-lg cta-btn" href={href}>Book a Call</a>
+    <a class="btn btn-lg btn-book cta-btn" href={href}>Book a Call</a>
   </div>
 </section>
 
@@ -66,6 +66,7 @@ const {
   }
 
   .cta-btn {
+    --shimmer-color: rgb(14 107 102 / 0.2);
     background: #ffffff;
     color: #0e6b66;
   }
